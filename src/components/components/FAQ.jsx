@@ -1,0 +1,55 @@
+import { useState } from "react";
+import "./FAQ.css";
+
+const FAQS = [
+  {
+    q: "How does the DIY repair option work?",
+    a: "You can access step-by-step guides, videos, and articles to fix your device yourself. If you need extra help, you can also connect with a technician in real time.",
+  },
+  {
+    q: "Can I talk to a technician during my repair?",
+    a: "Yes! You can book a voice or video call with one of our expert technicians at any time. They'll guide you through the repair process step by step, answer your questions live, and make sure you feel confident every step of the way.",
+  },
+  {
+    q: "How does the shipment process work?",
+    a: "Simply request a shipment pickup through your dashboard. We'll arrange a courier to collect your device, and our team will diagnose and repair it. You'll receive real-time tracking updates and your device will be returned safely once fixed.",
+  },
+  {
+    q: "How much does it cost to repair a device?",
+    a: "Costs vary depending on the device type and repair needed. DIY guides are free. Live technician calls are charged per session, and shipment repairs are quoted after diagnosis. You'll always see pricing upfront before committing.",
+  },
+  {
+    q: "Is my device safe during shipment?",
+    a: "Absolutely. We use secure, insured packaging and trusted courier partners. Your device is tracked at every stage, and we take full responsibility for its safety from pickup to delivery back to you.",
+  },
+];
+
+export default function FAQ() {
+  const [open, setOpen] = useState(0);
+  const toggle = (i) => setOpen(open === i ? null : i);
+
+  return (
+    <section className="faq">
+      <h2 className="faq__title">FAQs</h2>
+      <p className="faq__sub">
+        Find quick answers to common questions about DIY repairs, live technician support,
+        and device shipment. Everything you need to know to get started and fix your device
+        with confidence.
+      </p>
+
+      <div className="faq__list">
+        {FAQS.map((item, i) => (
+          <div className={`faq__item ${open === i ? "open" : ""}`} key={i}>
+            <button className="faq__trigger" onClick={() => toggle(i)}>
+              <span className="faq__question">{item.q}</span>
+              <span className="faq__icon">{open === i ? "×" : "+"}</span>
+            </button>
+            <div className="faq__body">
+              <p className="faq__answer">{item.a}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
