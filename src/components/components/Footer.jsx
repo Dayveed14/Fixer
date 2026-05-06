@@ -2,9 +2,16 @@ import { useState } from "react";
 import "./Footer.css";
 
 const FOOTER_LINKS = {
-  Features: ["Contact", "Community", "Shipment policy"],
-  Support: ["Help"],
-  Legal: ["Privacy policy", "Cookies"],
+  Features: [
+    { name: "Contact", href: "/contact" },
+    { name: "Community", href: "/community" },
+    { name: "Shipment policy", href: "/shipping" },
+  ],
+  Support: [{ name: "Help", href: "/help" }],
+  Legal: [
+    { name: "Privacy policy", href: "/privacy" },
+    { name: "Cookies", href: "/cookies" },
+  ],
 };
 
 export default function Footer() {
@@ -46,7 +53,7 @@ export default function Footer() {
                 </button>
               </div>
               <p className="footer__legal">
-                By subscribing you agree to our <a href="#">Privacy policy</a>
+                By subscribing you agree to our <a href="/privacy">Privacy policy</a>
               </p>
             </>
           )}
@@ -57,11 +64,11 @@ export default function Footer() {
             <div key={col}>
               <p className="footer__col-title">{col}</p>
               <ul className="footer__col-list">
-                {links.map((l) => (
-                  <li key={l}>
-                    <a href="#">{l}</a>
-                  </li>
-                ))}
+                {links.map((link) => (
+  <li key={link.name}>
+    <a href={link.href}>{link.name}</a>
+  </li>
+))}
               </ul>
             </div>
           ))}

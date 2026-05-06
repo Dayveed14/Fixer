@@ -25,7 +25,6 @@ function DiagnosticBtn() {
 }
 
 export default function Services() {
-  const navigate = useNavigate();
   return (
     <section className="services">
       <div className="services__header">

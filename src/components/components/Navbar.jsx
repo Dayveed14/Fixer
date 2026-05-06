@@ -84,10 +84,10 @@ export default function Navbar() {
               <button className="navbar__dropdown-item navbar__dropdown-item--signout">Sign out</button>
               <div className="navbar__dropdown-divider" />
               <div className="navbar__dropdown-footer">
-                <a href="#">About</a>
-                <a href="#">Articles</a>
-                <a href="#">Community</a>
-                <a href="#">Terms</a>
+                <a href="/about">About</a>
+  <a href="/articles">Articles</a>
+  <a href="/community">Community</a>
+  <a href="/terms">Terms</a>
               </div>
             </div>
           )}
